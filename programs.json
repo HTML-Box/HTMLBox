@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "47dd29a0-21b5-4219-83e7-daba1ae7ec28",
+      "title": "PromptBox",
+      "description": "AI 프롬프트를 한 곳에서 편리하게 저장하고 관리하세요. 카테고리, 태그, 즐겨찾기, 검색, 백업, 가져오기 및 내보내기 기능을 지원하는 무료 프롬프트 관리 도구입니다.",
+      "path": "programs/47dd29a0-21b5-4219-83e7-daba1ae7ec28.html",
+      "filename": "PromptBox.html"
+    }
+  ]
+}
