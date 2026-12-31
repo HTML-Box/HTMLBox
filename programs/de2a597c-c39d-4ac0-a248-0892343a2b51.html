@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="MP4 → GIF, GIF, PNG, JPG, WebP, ICO, 스프라이트 및 편집 도구"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27; blob: &#x27;wasm-unsafe-eval&#x27; &#x27;unsafe-eval&#x27;; worker-src blob:; connect-src blob: data: https://cdn.jsdelivr.net; img-src blob: data:; media-src blob:; font-src blob: data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><title>이미지 도구 | ImageBox</title><style>:root{color-scheme:dark;font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif;--bg:#11121b;--side:#181a26;--panel:#1d2030;--surface:#252838;--line:#35394c;--muted:#9fa4ba;--text:#e6e7f1;--accent:#b19af5;--accentbg:#302747;--good:#9bd6be;--error:#f6a2ac}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{height:65px;background:var(--side);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 26px;position:sticky;top:0;z-index:5}.logo{width:33px;height:33px;background:linear-gradient(135deg,#aa89ee,#7959cd);border-radius:8px;display:grid;place-items:center;color:white;font-weight:800;font-size:19px;flex:none}.brand{font-size:20px;font-weight:720;letter-spacing:-.6px;white-space:nowrap}.brand span{color:var(--accent)}.header-name{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:3px}.privacy{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1400px;margin:auto;min-height:calc(100vh - 65px)}aside{background:var(--side);border-right:1px solid var(--line);padding:25px 13px;position:sticky;top:65px;align-self:start;min-height:calc(100vh - 65px)}.side-label{padding:0 11px 12px;color:var(--muted);font-size:12px;font-weight:650}.nav{display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;background:none;border:1px solid transparent;text-align:left;border-radius:8px;margin-bottom:4px;color:#bbbed0}.nav:hover{background:var(--surface)}.nav.active{background:var(--accentbg);color:var(--accent);border-color:#594676;font-weight:650}.nav-no{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:15px}.nav.active .nav-no{color:var(--accent)}main{padding:28px 30px 45px;min-width:0;max-width:1080px;width:100%;margin:auto;align-self:start;margin-top:0}.heading{margin:0 0 22px}.heading h1{font-size:clamp(23px,3vw,31px);letter-spacing:-1px;line-height:1.3;margin:0 0 5px}.heading p{color:var(--muted);margin:0;max-width:670px}.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;padding:18px}.panel h2{margin:0 0 13px;font-size:15px;font-weight:670}.section{margin-bottom:15px}.section:last-child{margin-bottom:0}.drop{position:relative;border:1px dashed #6f5b9d;border-radius:10px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#7754ae14;padding:15px;cursor:pointer;color:var(--accent)}.drop.drag{border-color:#ddbffc;background:var(--accentbg)}.drop strong{font-size:15px}.drop .up{font-size:25px;line-height:1}.drop small{color:var(--muted);font-size:12px}.fileinput{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.files{display:flex;flex-direction:column;gap:5px;margin-top:10px;max-height:220px;overflow:auto}.file-row,.result-row{background:var(--surface);border:1px solid var(--line);border-radius:7px;display:flex;gap:8px;align-items:center;padding:9px 10px;min-width:0}.file-row .item-name,.result-row .item-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.fsize{font-size:11px;color:var(--muted);white-space:nowrap}.iconbtn{padding:3px 6px;background:transparent;border:0;color:var(--muted);font-weight:600;flex:none;font-size:14px}.iconbtn:hover{color:var(--text);background:var(--accentbg);border-radius:5px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:13px;font-weight:600}.field input,.field select,.field textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px 11px;width:100%;min-width:0}.field input[type=range]{padding:0;accent-color:#9d80e7}.field input[type=checkbox]{width:16px;height:16px;accent-color:#9475ff;margin:0}.field textarea{min-height:105px;resize:vertical;line-height:1.55}.field small{color:var(--muted);line-height:1.5;font-size:12px}.field.check{flex-direction:row;align-items:center;padding:7px 0;gap:8px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.span2{grid-column:1/-1}.info{color:var(--muted);font-size:12px;line-height:1.55;background:var(--surface);border-radius:7px;padding:10px 12px;margin-top:12px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 13px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;font-weight:620;text-decoration:none;white-space:nowrap}.btn:hover:not(:disabled){filter:brightness(1.13)}.primary{background:linear-gradient(125deg,#9878e6,#7658ca);border-color:#a48af0;color:#fff}.danger{color:var(--error);border-color:#71424d}.small-btn{padding:6px 9px;font-size:12px}.actions{display:flex;gap:9px;margin-top:15px}.actions .primary{flex:1}.preview{position:relative;display:grid;place-items:center;min-height:185px;max-height:370px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(#212332 0% 25%,#191b27 0% 50%) 50%/20px 20px;border-radius:9px;margin-bottom:12px}.preview img,.preview video{display:block;width:100%;height:auto;max-height:340px;max-width:100%;object-fit:contain;object-position:center}.preview-placeholder{color:var(--muted);font-size:13px;text-align:center;padding:20px;background:var(--side);border-radius:6px}.preview audio{max-width:90%;width:100%}.meta{color:var(--muted);font-size:12px;line-height:1.55;margin:3px 0 12px}.status{border:1px solid var(--line);background:var(--surface);padding:11px 12px;border-radius:8px;line-height:1.55;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.status.good{color:var(--good);border-color:#426053}.status.bad{color:var(--error);border-color:#77444f}.progress-wrap{margin-top:12px}.progress{height:7px;border-radius:5px;background:var(--surface);overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#8560d6,#b59bf8);width:0%;transition:width .2s}.progress-label{margin:6px 0 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.result-head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:17px 0 8px}.result-head h2{margin:0}.results{display:flex;flex-direction:column;gap:6px;max-height:380px;overflow:auto}.result-empty{font-size:13px;color:var(--muted);padding:20px 5px;text-align:center}.text-result{width:100%;min-height:95px;max-height:230px;resize:vertical;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:7px;overflow:auto;word-break:break-all}.result-tools{display:flex;gap:6px;flex-wrap:wrap}.foot{font-size:11px;text-align:center;color:var(--muted);margin:18px 0 0}.legal{font-size:12px;color:var(--muted);margin-top:15px}.legal summary{cursor:pointer}.legal a{color:var(--accent)}.hidden,[hidden]{display:none!important}@media(max-width:1000px){.layout{grid-template-columns:208px minmax(0,1fr)}main{padding:23px 23px 35px}.workspace{gap:12px}.panel{padding:15px}}@media(max-width:790px){.layout{grid-template-columns:1fr;display:block}aside{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:11px 12px;display:flex;flex-wrap:wrap;gap:4px}.side-label{display:none}.nav{width:auto;margin:0;flex-grow:0;font-size:12px;padding:8px 10px}.nav-no{display:none}main{padding:20px 16px}.workspace{grid-template-columns:1fr}.privacy{display:none}.header-name{font-size:12px}header{position:static;padding:0 16px;height:56px}}@media(max-width:400px){.panel{padding:12px}.fields{grid-template-columns:1fr}.span2{grid-column:auto}.file-row,.result-row{flex-wrap:wrap}.fsize{font-size:10px}.heading h1{font-size:23px}}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.preview-head h2{margin:0}.field .small-btn{align-self:flex-start;max-width:100%;white-space:normal;text-align:left}.preview-placeholder{max-width:calc(100% - 22px)}.preview video{background:#12131c}.legal{line-height:1.7}</style></head>
+<body>
+<header><div class="logo" aria-hidden="true">I</div><div class="brand">Image<span>Box</span></div><div class="header-name">이미지 도구</div><div class="privacy">로컬 파일 처리 · 광고 없음</div></header>
+<div class="layout"><aside><div class="side-label">작업 도구</div><nav id="nav" aria-label="작업 도구" style="display:contents"></nav></aside>
+<main><div class="heading"><h1 id="title"></h1><p id="desc"></p></div>
+<div class="workspace"><div class="panel">
+<section class="section" id="inputPanel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2>원본 파일</h2><button class="btn small-btn" id="clearFiles" type="button" hidden style="margin-bottom:13px">모두 제거</button></div>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="파일 선택 및 드래그 드롭"><div class="up" aria-hidden="true">↑</div><strong>파일을 선택하거나 끌어다 놓기</strong><small id="acceptText"></small><input class="fileinput" type="file" id="file" tabindex="-1" aria-hidden="true"></div><div id="files" class="files"></div></section>
+<section class="section" id="settingsPanel"><h2>작업 설정</h2><div id="settings" class="fields"></div></section>
+<div id="tip" class="info"></div><div class="actions"><button type="button" class="btn primary" id="run">작업 시작</button><button type="button" class="btn danger" id="cancel" hidden>취소</button></div></div>
+<div class="panel"><div class="preview-head"><h2 id="previewHeading">미리보기</h2><button type="button" class="btn small-btn" id="sourcePreview" hidden>원본 영상 보기</button></div><div id="preview" class="preview"></div><div id="previewMeta" class="meta"></div><div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="progress-wrap" id="progressWrap" hidden><div class="progress"><div id="bar"></div></div><div class="progress-label"><span id="progressMsg"></span><span id="percent"></span></div></div><div class="result-head"><h2>결과 파일 <span id="resultCount" style="font-size:12px;color:var(--muted)"></span></h2><div id="resultTools" class="result-tools"></div></div><div id="results" class="results"></div></div></div>
+<div class="foot">원본 파일을 수정하거나 서버에 업로드하지 않습니다.</div><details class="legal"><summary>동영상 변환 엔진 및 오픈소스</summary><p>직접 읽을 수 없는 동영상 변환은 FFmpeg.wasm @ffmpeg/core 0.12.10을 jsDelivr에서 내려받아 브라우저에서 실행합니다. <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener noreferrer">FFmpeg.wasm 소스 및 라이선스</a> · <a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener noreferrer">FFmpeg 라이선스</a></p></details></main></div>
+
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const delay=()=>new Promise(r=>setTimeout(r,0));
+const fmtSize=b=>b<1024?b+' B':b<1024*1024?(b/1024).toFixed(1)+' KB':(b/1024/1024).toFixed(2)+' MB';
+const baseName=n=>{const b=String(n||'file').split(/[\\/]/).pop();return b.replace(/\.[^.]+$/,'')||'file'};
+const safePart=n=>String(n||'file').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').trim().replace(/^\.+$/,'file').slice(0,180)||'file';
+const num=(x,lo,hi,name='값')=>{const n=Number(x);if(!Number.isFinite(n)||n<lo||n>hi)throw Error(name+'은(는) '+lo+'~'+hi+' 사이로 입력하세요.');return n};
+const int=(x,lo,hi,name)=>{const n=num(x,lo,hi,name);if(!Number.isInteger(n))throw Error((name||'값')+'은(는) 정수여야 합니다.');return n};
+const textBlob=s=>new Blob([s],{type:'text/plain;charset=utf-8'});
+const asBytes=async d=>d instanceof Uint8Array?d:d instanceof ArrayBuffer?new Uint8Array(d):new Uint8Array(await d.arrayBuffer());
+const bytes64=b=>{let s='';for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(s)};
+const from64=s=>{let x=atob(s.replace(/\s+/g,''));return Uint8Array.from(x,c=>c.charCodeAt(0))};
+const enc=new TextEncoder();
+const CRC_TABLE=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++)c=CRC_TABLE[(c^b[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function byteHeader(n){const a=new Uint8Array(n);return [a,new DataView(a.buffer)]}
+function zipPath(name){const raw=String(name).replace(/\\/g,'/');if(raw.startsWith('/')||raw.includes('\0')||/^[a-zA-Z]:/.test(raw))throw Error('안전하지 않은 ZIP 경로입니다.');const parts=raw.split('/');if(parts.some(p=>!p||p==='.'||p==='..'))throw Error('안전하지 않은 ZIP 경로입니다.');return parts.map(safePart).join('/');}
+function uniqueNames(entries){const seen=new Set();return entries.map(e=>{let name=zipPath(e.name),n=2;const original=name;while(seen.has(name.toLowerCase())){let p=original.lastIndexOf('.');if(p<=original.lastIndexOf('/'))p=original.length;name=original.slice(0,p)+'_'+n+++original.slice(p)}seen.add(name.toLowerCase());return {...e,name}})}
+async function streamTransform(bytes,kind,limit=512*1024*1024,signal){const ctor=kind==='inflate'?globalThis.DecompressionStream:globalThis.CompressionStream;if(!ctor)throw Error('이 브라우저는 ZIP 압축 처리 기능을 지원하지 않습니다. Chrome 또는 Edge 최신 버전을 사용하세요.');const reader=new Blob([bytes]).stream().pipeThrough(new ctor('deflate-raw')).getReader();const chunks=[];let total=0;try{while(true){if(signal?.aborted)throw new DOMException('취소됨','AbortError');const r=await reader.read();if(r.done)break;total+=r.value.byteLength;if(total>limit)throw Error('압축 해제 허용 용량을 초과했습니다.');chunks.push(r.value)}}finally{try{await reader.cancel()}catch{}reader.releaseLock()}const result=new Uint8Array(total);let o=0;for(const c of chunks){result.set(c,o);o+=c.length}return result;}
+async function makeZip(entries,compress=false,ctx=null){
+ entries=uniqueNames(entries);if(!entries.length)throw Error('ZIP에 넣을 파일이 없습니다.');if(entries.length>65535)throw Error('ZIP 파일 개수 제한을 초과했습니다.');let offset=0;const locals=[],central=[];let centralSize=0;
+ for(let i=0;i<entries.length;i++){ctx?.check();const e=entries[i],name=enc.encode(e.name),b=await asBytes(e.blob??e.bytes);if(b.length>0xffffffff)throw Error('ZIP64 파일은 지원하지 않습니다.');let data=b,method=0;if(compress&&b.length&&globalThis.CompressionStream){try{const z=await streamTransform(b,'deflate',b.length+65536,ctx?.signal);if(z.length<b.length){data=z;method=8}}catch(err){if(ctx?.signal.aborted)throw err;}}
+ const crc=crc32(b),[h,d]=byteHeader(30);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint16(8,method,true);d.setUint16(12,33,true);d.setUint32(14,crc,true);d.setUint32(18,data.length,true);d.setUint32(22,b.length,true);d.setUint16(26,name.length,true);
+ const [c,cd]=byteHeader(46);cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x800,true);cd.setUint16(10,method,true);cd.setUint16(14,33,true);cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,b.length,true);cd.setUint16(28,name.length,true);cd.setUint32(42,offset,true);
+ locals.push(h,name,data);central.push(c,name);offset+=h.length+name.length+data.length;centralSize+=c.length+name.length;if(offset+centralSize>0xffffffff)throw Error('ZIP 파일이 너무 큽니다.');if(i%5===0)await delay();
+ }const [end,d]=byteHeader(22);d.setUint32(0,0x06054b50,true);d.setUint16(8,entries.length,true);d.setUint16(10,entries.length,true);d.setUint32(12,centralSize,true);d.setUint32(16,offset,true);return new Blob([...locals,...central,end],{type:'application/zip'});
+}
+async function unzip(file,ctx,encoding='auto'){const b=await asBytes(file);if(b.length<22)throw Error('ZIP 형식이 올바르지 않습니다.');const d=new DataView(b.buffer,b.byteOffset,b.byteLength);let end=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(d.getUint32(i,true)===0x06054b50&&i+22+d.getUint16(i+20,true)===b.length){end=i;break}if(end<0)throw Error('ZIP의 중앙 디렉터리를 찾을 수 없습니다.');if(d.getUint16(end+4,true)||d.getUint16(end+6,true))throw Error('분할 ZIP은 지원하지 않습니다.');const count=d.getUint16(end+10,true),size=d.getUint32(end+12,true),offset=d.getUint32(end+16,true);if(count>3000||offset+size>end||offset===0xffffffff)throw Error('ZIP64 또는 너무 큰 ZIP은 지원하지 않습니다.');let p=offset,total=0;const results=[];const decoder=new TextDecoder('utf-8',{fatal:false});const strictUtf8=new TextDecoder('utf-8',{fatal:true});const cp437='ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ';const decodeName=(b,flags)=>{if(flags&0x800||encoding==='utf-8')return decoder.decode(b);if(encoding==='euc-kr')return new TextDecoder('euc-kr').decode(b);if(encoding==='cp437')return Array.from(b,c=>c<128?String.fromCharCode(c):(cp437[c-128]||'�')).join('');try{return strictUtf8.decode(b)}catch{try{return new TextDecoder('euc-kr',{fatal:true}).decode(b)}catch{return Array.from(b,c=>c<128?String.fromCharCode(c):(cp437[c-128]||'�')).join('')}}};
+ for(let i=0;i<count;i++){ctx?.check();if(p+46>b.length||d.getUint32(p,true)!==0x02014b50)throw Error('ZIP 디렉터리가 손상되었습니다.');const flags=d.getUint16(p+8,true),method=d.getUint16(p+10,true),crc=d.getUint32(p+16,true),comp=d.getUint32(p+20,true),plain=d.getUint32(p+24,true),nl=d.getUint16(p+28,true),ex=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),at=d.getUint32(p+42,true);if(p+46+nl+ex+cl>b.length)throw Error('ZIP 디렉터리가 손상되었습니다.');const nameBytes=b.subarray(p+46,p+46+nl);let raw=decodeName(nameBytes,flags);let xtra=p+46+nl;while(xtra+4<=p+46+nl+ex){const id=d.getUint16(xtra,true),len=d.getUint16(xtra+2,true);xtra+=4;if(xtra+len>p+46+nl+ex)break;if(id===0x7075&&len>=5&&b[xtra]===1&&d.getUint32(xtra+1,true)===crc32(nameBytes)){try{raw=strictUtf8.decode(b.subarray(xtra+5,xtra+len));}catch{}}xtra+=len;}p+=46+nl+ex+cl;if(raw.endsWith('/'))continue;if(flags&1)throw Error('암호화된 ZIP은 지원하지 않습니다.');if(![0,8].includes(method))throw Error('지원하지 않는 ZIP 압축 방식입니다.');const name=zipPath(raw);if(plain>250*1024*1024||(total+=plain)>500*1024*1024)throw Error('압축 해제 용량 제한(전체 500MB)을 초과했습니다.');if(at+30>b.length||d.getUint32(at,true)!==0x04034b50)throw Error('ZIP 파일 헤더가 손상되었습니다.');const start=at+30+d.getUint16(at+26,true)+d.getUint16(at+28,true);if(start+comp>offset||start+comp>b.length)throw Error('ZIP 데이터 범위가 잘못되었습니다.');const bytes=b.subarray(start,start+comp);const out=method===0?bytes.slice():await streamTransform(bytes,'inflate',plain+1,ctx?.signal);if(out.length!==plain||crc32(out)!==crc)throw Error('ZIP 무결성 검사 실패: '+name);results.push({name,blob:new Blob([out])});ctx?.progress((i+1)/count,'압축 해제 중');if(i%5===0)await delay();}
+ return uniqueNames(results);
+}
+function saveBlob(b,name){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=safePart(String(name).split('/').pop());document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function saveDirectory(entries){if(!window.showDirectoryPicker)throw Error('폴더 저장을 지원하지 않는 브라우저입니다. 개별 다운로드를 사용하세요.');const root=await window.showDirectoryPicker({mode:'readwrite'});let count=0;for(const e of entries){const parts=zipPath(e.name).split('/');const basename=parts.pop();let dir=root;for(const p of parts)dir=await dir.getDirectoryHandle(p,{create:true});let name=basename,n=2;while(true){try{await dir.getFileHandle(name);const dot=basename.lastIndexOf('.');name=(dot>0?basename.slice(0,dot):basename)+'_'+n+++(dot>0?basename.slice(dot):'')}catch(err){if(err.name==='NotFoundError')break;throw err}}
+ const f=await dir.getFileHandle(name,{create:true});const writable=await f.createWritable();await writable.write(e.blob);await writable.close();count++}return count;}
+function makeCanvas(w,h){w=int(w,1,16384,'가로');h=int(h,1,16384,'세로');if(w*h>40000000)throw Error('이미지 해상도가 너무 큽니다 (최대 4천만 픽셀).');const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function toBlob(c,type='image/png',quality=.92){return new Promise((resolve,reject)=>{try{c.toBlob(b=>b&&b.type===type?resolve(b):reject(Error('브라우저에서 '+type+' 형식을 지원하지 않거나 이미지 변환에 실패했습니다.')),type,quality)}catch(e){reject(e)}})}
+async function loadImg(file){
+ try{if(globalThis.createImageBitmap){let img=await createImageBitmap(file);return {img,w:img.width,h:img.height,close:()=>img.close()}}}catch{}
+ const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();return {img,w:img.naturalWidth,h:img.naturalHeight,close:()=>URL.revokeObjectURL(url)}}catch(e){URL.revokeObjectURL(url);throw Error('이미지를 읽을 수 없습니다: '+file.name)}
+}
+function drawFit(ctx,img,sw,sh,dw,dh,mode='contain',bg=null){if(bg){ctx.fillStyle=bg;ctx.fillRect(0,0,dw,dh)}if(mode==='stretch'){ctx.drawImage(img,0,0,dw,dh);return}const s=mode==='cover'?Math.max(dw/sw,dh/sh):Math.min(dw/sw,dh/sh);ctx.drawImage(img,(dw-sw*s)/2,(dh-sh*s)/2,sw*s,sh*s)}
+const field=(id,label,type,extra={})=>({id,label,type,...extra});
+const select=(id,label,options,value,extra={})=>field(id,label,'select',{options,value,...extra});
+const number=(id,label,value,min,max,step=1,extra={})=>field(id,label,'number',{value,min,max,step,...extra});
+const check=(id,label,value=false,extra={})=>field(id,label,'checkbox',{value,...extra});
+const textarea=(id,label,value='',extra={})=>field(id,label,'textarea',{value,wide:true,...extra});
+const textfield=(id,label,value='',extra={})=>field(id,label,'text',{value,...extra});
+const result=(name,blob)=>({name,blob});
+let current=null,files=[],outputs=[],activeJob=null,previewUrl='',showResultsText='',running=false;
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function button(txt,fn,cls='btn small-btn'){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
+function setStatus(msg,kind=''){const e=$('status');e.textContent=msg;e.className='status '+kind}
+function clearPreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=''}$('preview').replaceChildren(el('div','preview-placeholder','파일을 선택하면 미리보기가 표시됩니다.'));$('previewMeta').textContent=''}
+function previewBlob(blob,name){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=''}const type=blob.type||'',n=name.toLowerCase();let tag;if(type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|avif|ico)$/.test(n))tag='img';else if(type.startsWith('video/')||/\.(mp4|webm|mov|mkv|avi|m4v|mpg|mpeg|wmv|flv|3gp|ts|mts|m2ts|ogv)$/.test(n))tag='video';else if(type.startsWith('audio/')||/\.(mp3|wav|ogg|m4a|flac|aac|opus)$/.test(n))tag='audio';else{clearPreview();$('previewMeta').textContent=name+' · '+fmtSize(blob.size);return}
+ previewUrl=URL.createObjectURL(blob);const preview=el(tag);preview.src=previewUrl;if(tag==='img'){preview.alt=name;preview.addEventListener('load',()=>{if(!preview.isConnected)return;$('previewMeta').textContent=name+' · '+preview.naturalWidth+' × '+preview.naturalHeight+' · '+fmtSize(blob.size)})}else{preview.controls=true;preview.preload='metadata';preview.addEventListener('loadedmetadata',()=>{if(!preview.isConnected)return;$('previewMeta').textContent=name+' · '+(tag==='video'?preview.videoWidth+' × '+preview.videoHeight+' · ':'')+(Number.isFinite(preview.duration)?preview.duration.toFixed(2)+'초 · ':'')+fmtSize(blob.size)})}preview.addEventListener('error',()=>{if(!preview.isConnected)return;if(current?.key==='video-gif'&&tag==='video'){if(preview.isConnected){$('preview').replaceChildren(el('div','preview-placeholder','이 MP4 코덱은 브라우저에서 바로 재생할 수 없습니다. GIF 변환을 시작하면 전용 엔진으로 처리합니다.'));$('previewMeta').textContent=name+' · '+fmtSize(blob.size)}}else $('previewMeta').textContent=name+' · 미리보기 미지원 · '+fmtSize(blob.size)});$('preview').replaceChildren(preview);$('previewMeta').textContent=name+' · '+fmtSize(blob.size)
+}
+function renderFiles(){const root=$('files');root.replaceChildren();files.forEach((f,i)=>{const row=el('div','file-row'),name=el('span','item-name',f.name);name.title=f.name;row.append(name,el('span','fsize',fmtSize(f.size)));if(current.multiple&&files.length>1){const up=button('↑',()=>reorder(i,-1),'iconbtn'),down=button('↓',()=>reorder(i,1),'iconbtn');up.disabled=i===0||running;down.disabled=i===files.length-1||running;up.title='위로';down.title='아래로';row.append(up,down)}const del=button('×',()=>{if(running)return;files.splice(i,1);if(current.key==='video-gif')resetResults();renderFiles();showInput() },'iconbtn');del.title='파일 제거';del.disabled=running;row.append(del);root.append(row)});$('clearFiles').hidden=!files.length;$('sourcePreview').hidden=current.key!=='video-gif'||!files.length;$('sourcePreview').disabled=running;}
+function showInput(){if(files[0])previewBlob(files[0],files[0].name);else clearPreview()}
+function reorder(i,d){if(running||i+d<0||i+d>=files.length)return;[files[i],files[i+d]]=[files[i+d],files[i]];renderFiles();showInput()}
+function accepted(f){let accept=current.accept||'';if(!accept)return true;return accept.split(',').some(a=>{a=a.trim().toLowerCase();return a.startsWith('.')?f.name.toLowerCase().endsWith(a):a.endsWith('/*')?f.type.toLowerCase().startsWith(a.slice(0,-1)):f.type.toLowerCase()===a})}
+function addFiles(list){if(running)return;const selected=[...list];const allowed=selected.filter(accepted);if(!allowed.length){setStatus('지원하는 형식의 파일을 선택하세요.','bad');return}if(current.multiple){for(const f of allowed)if(!files.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))files.push(f)}else files=[allowed[0]];if(current.key==='video-gif')resetResults();renderFiles();showInput();setStatus(allowed.length!==selected.length?'지원하지 않는 일부 파일을 제외했습니다.':'파일이 준비되었습니다.');if(current.onFile)current.onFile(files)}
+function renderSettings(){const root=$('settings');root.replaceChildren();for(const f of current.fields||[]){const box=el('div','field'+(f.wide?' span2':'')+(f.type==='checkbox'?' check':''));const label=el('label','',f.label);label.htmlFor='opt_'+f.id;let input;if(f.type==='select'){input=el('select');for(const item of f.options){let val=typeof item==='object'?item.value:item,txt=typeof item==='object'?item.label:item;const opt=el('option','',txt);opt.value=val;input.append(opt)}}else if(f.type==='textarea'){input=el('textarea')}else{input=el('input');input.type=f.type;if(f.min!==undefined)input.min=f.min;if(f.max!==undefined)input.max=f.max;if(f.step!==undefined)input.step=f.step;if(f.placeholder)input.placeholder=f.placeholder}
+ input.id='opt_'+f.id;input.dataset.setting=f.id;if(f.type==='checkbox'){input.checked=!!f.value;box.append(input,label)}else{input.value=f.value??'';box.append(label,input)}if(f.help)box.append(el('small','',f.help));root.append(box);}
+ $('settingsPanel').hidden=!(current.fields||[]).length;if(current.onSettings)current.onSettings();
+}
+function settings(){const o={};$('settings').querySelectorAll('[data-setting]').forEach(a=>{o[a.dataset.setting]=a.type==='checkbox'?a.checked:a.value});return o}
+function resetResults(){outputs=[];showResultsText='';renderResults();$('progressWrap').hidden=true;setStatus('파일을 선택하고 작업을 시작하세요.')}
+function renderResults(){
+ const root=$('results');root.replaceChildren();$('resultCount').textContent=outputs.length?outputs.length+'개 결과':'';
+ $('resultTools').replaceChildren();if(outputs.length>1){$('resultTools').append(button('결과 ZIP',async()=>{try{setStatus('ZIP 생성 중…');saveBlob(await makeZip(outputs,false),current.key+'_results.zip');setStatus('결과 ZIP 다운로드를 시작했습니다.','good')}catch(e){setStatus(e.message,'bad')}}));}
+ if(outputs.length&&window.showDirectoryPicker){$('resultTools').append(button('폴더 저장',async()=>{try{setStatus(await saveDirectory(outputs)+'개 파일을 저장했습니다.','good')}catch(e){if(e.name!=='AbortError')setStatus(e.message,'bad')}}))}
+ if(showResultsText){const t=el('textarea','text-result');t.readOnly=true;t.value=showResultsText;root.append(t);$('resultTools').append(button('텍스트 복사',async()=>{try{await navigator.clipboard.writeText(showResultsText);setStatus('텍스트를 복사했습니다.','good')}catch{t.focus();t.select();try{if(!document.execCommand('copy'))throw Error();setStatus('텍스트를 복사했습니다.','good')}catch{setStatus('복사가 차단되었습니다. 직접 선택 후 복사해 주세요.','bad')}}}))}
+ if(!outputs.length&&!showResultsText)root.append(el('p','result-empty','변환이 완료되면 결과 파일이 표시됩니다.'));
+ for(const o of outputs){const row=el('div','result-row');const n=el('span','item-name',o.name);n.title=o.name;row.append(n,el('span','fsize',fmtSize(o.blob.size)),button('다운로드',()=>saveBlob(o.blob,o.name)));if(/\.(png|jpe?g|gif|webp|mp4|mp3|wav|ogg)$/i.test(o.name)){const p=button('보기',()=>previewBlob(o.blob,o.name));row.append(p)}root.append(row);}
+}
+function chooseTool(t){if(running)return;current=t;files=[];$('file').value='';$('file').accept=t.accept||'';$('file').multiple=!!t.multiple;$('inputPanel').hidden=t.noFile===true;$('acceptText').textContent=t.fileHint||((t.accept||'파일 선택').replaceAll(',',' · '));$('title').textContent=t.title;$('desc').textContent=t.desc;$('tip').textContent=t.tip||'';$('tip').hidden=!t.tip;$('run').textContent=t.runLabel||'작업 시작';renderSettings();renderFiles();clearPreview();$('previewHeading').hidden=t.preview===false;$('preview').hidden=t.preview===false;$('previewMeta').hidden=t.preview===false;resetResults();for(const b of $('nav').children){b.classList.toggle('active',b.dataset.key===t.key);b.setAttribute('aria-current',b.dataset.key===t.key?'page':'false')}}
+function setRunning(v){running=v;$('run').disabled=v;$('cancel').hidden=!v;$('clearFiles').disabled=v;$('file').disabled=v;$('drop').style.opacity=v?'.55':'1';for(const n of $('nav').children)n.disabled=v;$('settings').querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=v);renderFiles();}
+function updateProgress(frac,msg){$('progressWrap').hidden=false;$('bar').style.width=(Math.min(1,Math.max(0,frac||0))*100).toFixed(0)+'%';$('percent').textContent=Math.round(Math.min(1,Math.max(0,frac||0))*100)+'%';$('progressMsg').textContent=msg||'처리 중'}
+async function start(){if(running||!current)return;const s=settings(),inputs=[...files];if(!current.noFile&&!current.optionalFile&&!inputs.length){setStatus('파일을 먼저 선택하세요.','bad');return}const t=current;const controller=new AbortController();activeJob=controller;setRunning(true);outputs=[];showResultsText='';renderResults();setStatus('작업을 시작했습니다.');updateProgress(.01,'준비 중');const ctx={signal:controller.signal,check(){if(controller.signal.aborted)throw new DOMException('작업이 취소되었습니다.','AbortError')},progress(frac,msg){this.check();updateProgress(frac,msg)},note(msg){setStatus(msg)}};
+ try{const r=await t.run(inputs,s,ctx);ctx.check();outputs=uniqueNames(Array.isArray(r)?r:r.files||[]);showResultsText=r.text||'';if(!outputs.length&&!showResultsText)throw Error('생성된 결과가 없습니다.');renderResults();updateProgress(1,'완료');setStatus('완료되었습니다. 결과를 다운로드하세요.','good');if(outputs.length===1&&/\.(png|webp|jpg|jpeg|gif|mp4|mp3|wav|ogg)$/i.test(outputs[0].name))previewBlob(outputs[0].blob,outputs[0].name);}
+ catch(e){outputs=[];showResultsText='';renderResults();$('progressWrap').hidden=true;setStatus(controller.signal.aborted||e.name==='AbortError'?'작업을 취소했습니다.':(e.message||String(e)),controller.signal.aborted?'':'bad')}
+ finally{activeJob=null;setRunning(false)}}
+function init(tools){$('nav').replaceChildren();tools.forEach((t,i)=>{const b=el('button','nav');b.type='button';b.dataset.key=t.key;b.append(el('span','',t.label));b.addEventListener('click',()=>chooseTool(t));$('nav').append(b)});$('file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});$('drop').addEventListener('click',e=>{if(!running&&e.target!==$('file'))$('file').click()});$('drop').addEventListener('keydown',e=>{if(!running&&(e.key==='Enter'||e.key===' ')){$('file').click();e.preventDefault()}});for(const e of ['dragover','dragenter'])$('drop').addEventListener(e,x=>{x.preventDefault();if(!running)$('drop').classList.add('drag')});$('drop').addEventListener('dragleave',()=> $('drop').classList.remove('drag'));$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('drag');if(!running)addFiles(e.dataTransfer.files)});$('clearFiles').addEventListener('click',()=>{if(!running){files=[];if(current.key==='video-gif')resetResults();renderFiles();showInput()}});$('sourcePreview').addEventListener('click',()=>{if(!running&&current.key==='video-gif'&&files.length)showInput()});$('run').addEventListener('click',start);$('cancel').addEventListener('click',()=>activeJob?.abort());window.addEventListener('pagehide',()=>{activeJob?.abort();if(previewUrl)URL.revokeObjectURL(previewUrl)});chooseTool(tools[0]);}
+
+const IMG='.png,.jpg,.jpeg,.webp,.bmp,.gif,.avif,.ico,image/*',STATIC='.png,.jpg,.jpeg,.webp,.bmp,.avif,.ico,image/*';
+const formats=[{value:'png',label:'PNG (무손실)'},{value:'jpg',label:'JPG'},{value:'webp',label:'WebP'}];
+const mime=f=>f==='jpg'?'image/jpeg':'image/'+f;
+const outName=(f,suffix,ext)=>safePart(baseName(f.name)+suffix+'.'+ext);
+const fmt=()=>select('format','출력 형식',formats,'png');
+const quality=()=>number('quality','품질 (%)',92,1,100,1,{help:'JPG 및 WebP에 적용'});
+const gifLimit=40_000_000;
+function gifLZW(data,min,expected){
+ if(min<2||min>8)throw Error('잘못된 GIF LZW 코드 크기입니다.');
+ const clear=1<<min,end=clear+1,dictPrefix=new Int16Array(4096),dictSuffix=new Uint8Array(4096),stack=new Uint8Array(4097),out=new Uint8Array(expected);let size=min+1,next=end+1,old=-1,first=0,bit=0,pos=0;
+ for(let i=0;i<clear;i++)dictSuffix[i]=i;
+ const read=()=>{if(bit+size>data.length*8)return -1;let v=0;for(let j=0;j<size;j++)v|=((data[(bit+j)>>3]>>((bit+j)&7))&1)<<j;bit+=size;return v};
+ while(true){const code=read();if(code<0)break;if(code===clear){size=min+1;next=end+1;old=-1;continue}if(code===end)break;if(code>next||(code===next&&old<0))throw Error('GIF LZW 데이터가 손상되었습니다.');let cur=code,n=0;if(cur===next){stack[n++]=first;cur=old}
+ while(cur>=clear){if(cur>=next||n>=4096)throw Error('잘못된 GIF 코드입니다.');stack[n++]=dictSuffix[cur];cur=dictPrefix[cur]}first=dictSuffix[cur];stack[n++]=first;while(n){if(pos>=expected)throw Error('GIF 프레임 크기가 올바르지 않습니다.');out[pos++]=stack[--n]}
+ if(old>=0&&next<4096){dictPrefix[next]=old;dictSuffix[next]=first;next++;if(next===(1<<size)&&size<12)size++}old=code;
+ }
+ if(pos!==expected)throw Error('GIF 프레임 데이터가 부족합니다.');return out;
+}
+function* decodeGif(bytes){
+ const b=bytes;let p=0;const need=n=>{if(p+n>b.length)throw Error('GIF 데이터가 손상되었습니다.')};const u8=()=>{need(1);return b[p++]};const u16=()=>{const a=u8();return a|(u8()<<8)};const slice=n=>{need(n);const a=b.subarray(p,p+n);p+=n;return a};
+ const readBlocks=()=>{const chunks=[];let total=0;while(true){const n=u8();if(!n)break;chunks.push(slice(n));total+=n}const o=new Uint8Array(total);let off=0;for(const c of chunks){o.set(c,off);off+=c.length}return o};
+ const head=String.fromCharCode(...slice(6));if(!/^GIF8[79]a$/.test(head))throw Error('유효한 GIF 파일이 아닙니다.');const w=u16(),h=u16();if(!w||!h||w*h>gifLimit)throw Error('GIF 해상도가 너무 큽니다.');const packed=u8(),bgidx=u8();u8();const global=packed&128?slice(3*(1<<((packed&7)+1))):null;const screen=new Uint8ClampedArray(w*h*4);let gce={disposal:0,delay:0,transparent:-1},prev=null,firstFrame=true,index=0,ended=false;
+ const paint=(x,y,ww,hh,transparent=false)=>{const bg=global&&bgidx*3+2<global.length?[global[bgidx*3],global[bgidx*3+1],global[bgidx*3+2],255]:[0,0,0,0];const rgba=transparent?[0,0,0,0]:bg;for(let yy=Math.max(0,y);yy<Math.min(h,y+hh);yy++)for(let xx=Math.max(0,x);xx<Math.min(w,x+ww);xx++){const k=(yy*w+xx)*4;screen[k]=rgba[0];screen[k+1]=rgba[1];screen[k+2]=rgba[2];screen[k+3]=rgba[3]}};
+ while(p<b.length){const flag=u8();if(flag===0x3b){ended=true;break}if(flag===0x21){const label=u8();if(label===0xf9){if(u8()!==4)throw Error('잘못된 GIF 그래픽 제어 블록');const bits=u8(),delay=u16(),tr=u8();if(u8()!==0)throw Error('잘못된 GIF 제어 종료');gce={disposal:(bits>>2)&7,delay,transparent:bits&1?tr:-1}}else readBlocks();continue}if(flag!==0x2c)throw Error('GIF에 알 수 없는 블록이 있습니다.');
+ const x=u16(),y=u16(),fw=u16(),fh=u16(),flags=u8();if(!fw||!fh||fw*fh>gifLimit||x+fw>w||y+fh>h)throw Error('GIF 프레임 범위가 올바르지 않습니다.');const pal=flags&128?slice(3*(1<<((flags&7)+1))):global;if(!pal)throw Error('GIF 색상표가 없습니다.');const min=u8(),raw=gifLZW(readBlocks(),min,fw*fh);
+ if(firstFrame){paint(0,0,w,h,gce.transparent>=0);firstFrame=false}
+ if(prev){if(prev.disposal===2)paint(prev.x,prev.y,prev.fw,prev.fh,prev.transparent>=0);else if(prev.disposal===3&&prev.saved)screen.set(prev.saved)}
+ const saved=gce.disposal===3?screen.slice():null;const ys=[];if(flags&64){for(const [st,step] of [[0,8],[4,8],[2,4],[1,2]])for(let j=st;j<fh;j+=step)ys.push(j)}else for(let j=0;j<fh;j++)ys.push(j);
+ let ri=0;for(const yy of ys)for(let xx=0;xx<fw;xx++){const c=raw[ri++];if(c===gce.transparent)continue;if(c*3+2>=pal.length)throw Error('GIF 색상 인덱스가 잘못되었습니다.');const k=((y+yy)*w+x+xx)*4;screen[k]=pal[c*3];screen[k+1]=pal[c*3+1];screen[k+2]=pal[c*3+2];screen[k+3]=255;}
+ index++;if(index>1200)throw Error('GIF 프레임 수 제한(1,200개)을 초과했습니다.');yield {width:w,height:h,rgba:screen.slice(),delay:gce.delay,index};prev={x,y,fw,fh,saved,...gce};gce={disposal:0,delay:0,transparent:-1};
+ }if(!ended||!index)throw Error('GIF 프레임을 완전히 읽지 못했습니다.');
+}
+function gifPalette(){const p=new Uint8Array(768);for(let r=0;r<6;r++)for(let g=0;g<6;g++)for(let b=0;b<6;b++){const i=(r*36+g*6+b)*3;p[i]=r*51;p[i+1]=g*51;p[i+2]=b*51}for(let i=216;i<255;i++){const v=Math.round((i-216)*255/38);p.fill(v,i*3,i*3+3)}return p}
+const GIF_PAL=gifPalette();
+function quantizeGIF(rgba){const out=new Uint8Array(rgba.length/4);let transparent=false;for(let i=0,j=0;i<rgba.length;i+=4,j++){const r=rgba[i],g=rgba[i+1],b=rgba[i+2];if(rgba[i+3]<128){out[j]=255;transparent=true;continue}const rc=Math.round(r/51),gc=Math.round(g/51),bc=Math.round(b/51),cube=rc*36+gc*6+bc,gray=216+Math.round(((r+g+b)/3)*38/255),v=GIF_PAL[gray*3];const a=(r-rc*51)**2+(g-gc*51)**2+(b-bc*51)**2,bb=(r-v)**2+(g-v)**2+(b-v)**2;out[j]=bb<a?gray:cube}return {out,transparent}}
+function encodeLZW(indexed){const clear=256,end=257;let next=258,size=9,dict=new Map(),bits=0,nb=0;const out=[];function write(code){bits|=code<<nb;nb+=size;while(nb>=8){out.push(bits&255);bits>>>=8;nb-=8}}write(clear);let prefix=indexed[0];for(let i=1;i<indexed.length;i++){const k=indexed[i],key=prefix*256+k,hit=dict.get(key);if(hit!==undefined){prefix=hit;continue}write(prefix);if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++;}else{write(clear);dict.clear();next=258;size=9;}prefix=k}write(prefix);if(next===(1<<size)&&size<12)size++;write(end);if(nb)out.push(bits&255);return Uint8Array.from(out)}
+function gifHead(w,h,loop){const [hbuf,d]=byteHeader(13);hbuf.set(enc.encode('GIF89a'));d.setUint16(6,w,true);d.setUint16(8,h,true);hbuf[10]=0xf7;hbuf[11]=255;const blocks=[hbuf,GIF_PAL];if(loop)blocks.push(Uint8Array.from([0x21,0xff,11,...enc.encode('NETSCAPE2.0'),3,1,0,0,0]));return blocks}
+function gifFrame(w,h,rgba,delay){const {out,transparent}=quantizeGIF(rgba);const gce=new Uint8Array([0x21,0xf9,4,8|(transparent?1:0),delay&255,delay>>8,255,0]);const [desc,d]=byteHeader(10);desc[0]=0x2c;d.setUint16(5,w,true);d.setUint16(7,h,true);const compressed=encodeLZW(out),blocks=[gce,desc,Uint8Array.of(8)];for(let i=0;i<compressed.length;i+=255){const sub=compressed.subarray(i,i+255);blocks.push(Uint8Array.of(sub.length),sub)}blocks.push(Uint8Array.of(0));return blocks}
+async function gifSplit(fs,s,ctx){const entries=[];const arr=await asBytes(fs[0]);const step=int(s.step,1,60,'프레임 간격');let frames=0,totalPixels=0,bytes=0;for(const frame of decodeGif(arr)){ctx.check();frames=frame.index;if((frame.index-1)%step!==0)continue;totalPixels+=frame.width*frame.height;if(totalPixels>400000000)throw Error('프레임 전체 픽셀 제한을 초과했습니다. 추출 간격을 늘려 주세요.');const c=makeCanvas(frame.width,frame.height);c.getContext('2d').putImageData(new ImageData(frame.rgba,frame.width,frame.height),0,0);const b=await toBlob(c);bytes+=b.size;if(bytes>400*1024*1024)throw Error('결과 ZIP 용량이 너무 큽니다. 프레임 간격을 늘려 주세요.');entries.push(result('frame_'+String(frame.index).padStart(5,'0')+'.png',b));ctx.progress(Math.min(.9,frame.index/Math.max(30,frame.index+5)),'프레임 '+frame.index+' 추출');await delay()}ctx.progress(.95,'ZIP 생성');return [result(outName(fs[0],'_frames','zip'),await makeZip(entries,false,ctx))]}
+async function gifMaker(fs,s,ctx){if(fs.length<2)throw Error('이미지를 2개 이상 선택하세요.');if(fs.length>300)throw Error('GIF 생성은 최대 300프레임을 지원합니다.');let w=int(s.width,0,2048,'가로'),h=int(s.height,0,2048,'세로'),first=await loadImg(fs[0]);try{if(!w&&!h){w=first.w;h=first.h;if(Math.max(w,h)>1024){let scale=1024/Math.max(w,h);w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale))}}else if(!w)w=Math.max(1,Math.round(h*first.w/first.h));else if(!h)h=Math.max(1,Math.round(w*first.h/first.w));}finally{first.close()}if(w>2048||h>2048||w*h*fs.length>180000000)throw Error('GIF 크기 또는 전체 프레임 해상도가 너무 큽니다.');const d=int(s.delay,20,10000,'프레임 시간');const canvas=makeCanvas(w,h),cx=canvas.getContext('2d',{willReadFrequently:true}),parts=gifHead(w,h,s.loop);
+ for(let i=0;i<fs.length;i++){ctx.check();const im=await loadImg(fs[i]);try{cx.clearRect(0,0,w,h);drawFit(cx,im.img,im.w,im.h,w,h,s.mode);parts.push(...gifFrame(w,h,cx.getImageData(0,0,w,h).data,Math.max(2,Math.round(d/10))));}finally{im.close()}ctx.progress((i+1)/fs.length,'GIF 프레임 '+(i+1)+'/'+fs.length);await delay()}parts.push(Uint8Array.of(0x3b));return [result('animation.gif',new Blob(parts,{type:'image/gif'}))]}
+async function convertImages(fs,s,ctx,kind){const output=[];for(let i=0;i<fs.length;i++){ctx.check();const f=fs[i],im=await loadImg(f);try{let w=im.w,h=im.h;if(kind==='resize'){const W=int(s.width,0,16384,'가로'),H=int(s.height,0,16384,'세로');if(!W&&!H)throw Error('가로 또는 세로 값을 입력하세요.');if(s.mode==='fit'){let scale=Math.min(W?W/w:Infinity,H?H/h:Infinity);if(!s.upscale)scale=Math.min(1,scale);w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale))}else{w=W||Math.round(H*im.w/im.h);h=H||Math.round(W*im.h/im.w);if(!s.upscale&&(w>im.w||h>im.h)){const sc=Math.min(1,im.w/w,im.h/h);w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));}}}
+ const c=makeCanvas(w,h),cx=c.getContext('2d');drawFit(cx,im.img,im.w,im.h,w,h,kind==='resize'&&s.mode==='cover'?'cover':kind==='resize'&&s.mode==='stretch'?'stretch':'contain',s.format==='jpg'?'#fff':null);const blob=await toBlob(c,mime(s.format),num(s.quality,1,100,'품질')/100);output.push(result(outName(f,kind==='resize'?'_resized':kind==='compress'?'_compressed':'',s.format),blob));}
+ finally{im.close()}ctx.progress((i+1)/fs.length,'변환 '+(i+1)+'/'+fs.length);await delay()}return output;}
+async function icoConvert(fs,s,ctx){const im=await loadImg(fs[0]);const sizes=s.size==='all'?[16,32,48,64,128,256]:[int(s.size,16,256,'아이콘 크기')],parts=[],dirs=[];let offset=6+sizes.length*16;try{for(let i=0;i<sizes.length;i++){ctx.check();const n=sizes[i],c=makeCanvas(n,n),cx=c.getContext('2d');drawFit(cx,im.img,im.w,im.h,n,n,'contain');const data=await toBlob(c);const [d,v]=byteHeader(16);d[0]=d[1]=n===256?0:n;v.setUint16(4,1,true);v.setUint16(6,32,true);v.setUint32(8,data.size,true);v.setUint32(12,offset,true);offset+=data.size;dirs.push(d);parts.push(data);ctx.progress((i+1)/sizes.length,'ICO 작성 중')}const [head,v]=byteHeader(6);v.setUint16(2,1,true);v.setUint16(4,sizes.length,true);return [result(outName(fs[0],'','ico'),new Blob([head,...dirs,...parts],{type:'image/x-icon'}))]}finally{im.close()}}
+async function sprites(fs,s,ctx){const im=await loadImg(fs[0]);try{const cols=int(s.cols,1,100,'열'),rows=int(s.rows,1,100,'행'),margin=int(s.margin,0,1000,'여백'),gap=int(s.gap,0,1000,'간격');if(cols*rows>1500)throw Error('최대 1,500개 셀까지 지원합니다.');const W=im.w-margin*2-gap*(cols-1),H=im.h-margin*2-gap*(rows-1);if(W<cols||H<rows)throw Error('셀 개수와 간격을 확인하세요.');const files=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){ctx.check();const sw=Math.floor((x+1)*W/cols)-Math.floor(x*W/cols),sh=Math.floor((y+1)*H/rows)-Math.floor(y*H/rows),sx=margin+Math.floor(x*W/cols)+x*gap,sy=margin+Math.floor(y*H/rows)+y*gap,c=makeCanvas(sw,sh);c.getContext('2d').drawImage(im.img,sx,sy,sw,sh,0,0,sw,sh);files.push(result('sprite_'+String(y+1).padStart(3,'0')+'_'+String(x+1).padStart(3,'0')+'.png',await toBlob(c)));ctx.progress(files.length/(cols*rows)*.93,'셀 '+files.length+'/'+(cols*rows));await delay()}return [result(outName(fs[0],'_sprites','zip'),await makeZip(files,false,ctx))]}finally{im.close()}}
+async function cropImage(fs,s,ctx){const im=await loadImg(fs[0]);try{const x=int(s.x,0,im.w-1,'X'),y=int(s.y,0,im.h-1,'Y');let w=int(s.width,0,im.w-x,'가로'),h=int(s.height,0,im.h-y,'세로');w=w||im.w-x;h=h||im.h-y;const angle=Number(s.rotate),outW=angle%180?h:w,outH=angle%180?w:h;const c=makeCanvas(outW,outH),cx=c.getContext('2d');if(s.format==='jpg'){cx.fillStyle='#fff';cx.fillRect(0,0,outW,outH)}cx.translate(outW/2,outH/2);cx.rotate(angle*Math.PI/180);cx.scale(s.flipH?-1:1,s.flipV?-1:1);cx.drawImage(im.img,x,y,w,h,-w/2,-h/2,w,h);ctx.progress(.85,'이미지 저장');return [result(outName(fs[0],'_edited',s.format),await toBlob(c,mime(s.format),num(s.quality,1,100,'품질')/100))]}finally{im.close()}}
+
+const VIDEO_GIF_KEY='video-gif';
+const VIDEO_GIF_ACCEPT='.mp4,video/mp4';
+const VG_LIMIT=200*1024*1024;
+const VG_CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+let vgEngine=null;
+function vgOptions(s){
+ const size=Number(s.size),fps=Number(s.fps),quality=s.quality;
+ if(![100,75,50].includes(size)||![30,60].includes(fps)||!['normal','high','best'].includes(quality))throw Error('변환 설정을 확인하세요.');
+ const range=s.range==='part';
+ if(range&&(String(s.start).trim()===''||String(s.duration).trim()===''))throw Error('시작 시간과 길이를 입력하세요.');
+ const start=range?num(s.start,0,86400,'시작 시간'):0;
+ const length=range?num(s.duration,.1,60,'변환 길이'):60;
+ return {size,fps,quality,start,length,loop:!!s.loop,range};
+}
+function vgAbort(){return new DOMException('작업이 취소되었습니다.','AbortError')}
+function vgWait(v,event,predicate,ctx,action=null,timeout=15000){
+ return new Promise((resolve,reject)=>{
+  ctx.check();let timer,settled=false;
+  const finish=e=>{if(settled)return;settled=true;clearTimeout(timer);v.removeEventListener(event,onEvent);if(event==='seeked')v.removeEventListener('loadeddata',onEvent);v.removeEventListener('error',onError);ctx.signal.removeEventListener('abort',onAbort);e?reject(e):resolve()};
+  const onEvent=()=>{if(predicate())finish()};const onError=()=>finish(Error('브라우저에서 이 영상 코덱을 읽지 못했습니다.'));const onAbort=()=>finish(vgAbort());
+  v.addEventListener(event,onEvent);if(event==='seeked')v.addEventListener('loadeddata',onEvent);v.addEventListener('error',onError);ctx.signal.addEventListener('abort',onAbort,{once:true});timer=setTimeout(()=>finish(Error('영상 읽기 시간이 초과되었습니다.')),timeout);
+  try{if(action)action();if(v.error)onError();else if(predicate())finish()}catch(e){finish(e)}
+ });
+}
+function vgDimensions(w,h,max){
+ if(!(w>0&&h>0))throw Error('영상 크기 정보를 읽을 수 없습니다.');
+ const k=max/100;return [Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))];
+}
+// Adaptive per-frame color table. A weighted median cut groups color bins;
+// frames are written immediately, without retaining decoded video frames.
+function vgColorTable(rgba,w,quality){
+ const hist=new Uint32Array(32768),rs=new Uint32Array(32768),gs=new Uint32Array(32768),bs=new Uint32Array(32768);
+ for(let i=0;i<rgba.length;i+=4){const r=rgba[i],g=rgba[i+1],b=rgba[i+2],k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);hist[k]++;rs[k]+=r;gs[k]+=g;bs[k]+=b}
+ const colors=[];for(let k=0;k<hist.length;k++)if(hist[k])colors.push(k);
+ const component=(k,c)=>c===0?k>>10:c===1?(k>>5)&31:k&31;
+ function box(keys){let total=0,lo=[31,31,31],hi=[0,0,0];for(const k of keys){total+=hist[k];for(let c=0;c<3;c++){const n=component(k,c);if(n<lo[c])lo[c]=n;if(n>hi[c])hi[c]=n}}const spans=hi.map((v,c)=>v-lo[c]);let axis=spans.indexOf(Math.max(...spans));return {keys,total,axis,score:keys.length<2?0:(spans[axis]+1)*Math.sqrt(total)}}
+ const boxes=[box(colors)];
+ while(boxes.length<256){let j=0;for(let i=1;i<boxes.length;i++)if(boxes[i].score>boxes[j].score)j=i;const b=boxes[j];if(!b.score)break;
+  b.keys.sort((x,y)=>component(x,b.axis)-component(y,b.axis));let split=1,sum=hist[b.keys[0]];while(split<b.keys.length-1&&sum<b.total/2)sum+=hist[b.keys[split++]];
+  boxes[j]=box(b.keys.slice(0,split));boxes.push(box(b.keys.slice(split)));
+ }
+ const palette=new Uint8Array(768),map=new Uint8Array(32768);
+ for(let i=0;i<boxes.length;i++){let r=0,g=0,b=0;for(const k of boxes[i].keys){map[k]=i;r+=rs[k];g+=gs[k];b+=bs[k]}palette.set([Math.round(r/boxes[i].total),Math.round(g/boxes[i].total),Math.round(b/boxes[i].total)],i*3)}
+ const indexed=new Uint8Array(rgba.length/4),cache=new Int16Array(32768).fill(-1),matrix=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const strength=quality==='best'?12:quality==='high'?6:0;
+ for(let i=0,j=0;i<rgba.length;i+=4,j++){
+  const delta=(matrix[((Math.floor(j/w)&3)*4)+(j%w&3)]-7.5)*strength/8;
+  const r=Math.max(0,Math.min(255,rgba[i]+delta)),g=Math.max(0,Math.min(255,rgba[i+1]+delta)),b=Math.max(0,Math.min(255,rgba[i+2]+delta));
+  const k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+  if(quality==='normal'&&hist[k]){indexed[j]=map[k];continue;}
+  if(cache[k]<0){let best=0,dist=Infinity;const rr=(k>>10)*8+4,gg=((k>>5)&31)*8+4,bb=(k&31)*8+4;for(let n=0;n<boxes.length;n++){const x=n*3,d=2*(rr-palette[x])**2+4*(gg-palette[x+1])**2+(bb-palette[x+2])**2;if(d<dist){dist=d;best=n}}cache[k]=best;}indexed[j]=cache[k];
+ }
+ return {palette,indexed};
+}
+function vgGifFrame(w,h,rgba,cs,quality){
+ const {palette,indexed}=vgColorTable(rgba,w,quality);
+ const gce=Uint8Array.of(0x21,0xf9,4,4,cs&255,(cs>>8)&255,0,0);
+ const [desc,d]=byteHeader(10);desc[0]=0x2c;d.setUint16(5,w,true);d.setUint16(7,h,true);desc[9]=0x87;
+ const compressed=encodeLZW(indexed),parts=[gce,desc,palette,Uint8Array.of(8)];
+ for(let i=0;i<compressed.length;i+=255){const b=compressed.subarray(i,i+255);parts.push(Uint8Array.of(b.length),b)}parts.push(Uint8Array.of(0));return parts;
+}
+async function vgNative(file,o,ctx){
+ const video=document.createElement('video'),url=URL.createObjectURL(file);video.preload='auto';video.muted=true;video.playsInline=true;
+ try{
+  await vgWait(video,'loadeddata',()=>video.readyState>=2&&video.videoWidth>0,ctx,()=>{video.src=url;video.load()},12000);
+  if(!Number.isFinite(video.duration)||video.duration<=0)throw Error('브라우저에서 영상 길이를 확인할 수 없습니다.');
+  if(o.start>=video.duration)throw Object.assign(Error('시작 시간이 영상 길이('+video.duration.toFixed(2)+'초)를 초과했습니다.'),{userInput:true});
+  const length=Math.min(o.length,video.duration-o.start),[w,h]=vgDimensions(video.videoWidth,video.videoHeight,o.size),count=Math.max(1,Math.ceil(length*o.fps-1e-7));
+  if(count*w*h>350000000)throw Object.assign(Error('변환 구간이 너무 큽니다. 구간을 줄이거나 해상도/FPS를 낮추세요.'),{userInput:true});
+  const canvas=makeCanvas(w,h),cx=canvas.getContext('2d',{willReadFrequently:true}),parts=gifHead(w,h,o.loop);let bytes=0;
+  ctx.note('브라우저에서 직접 GIF를 만들고 있습니다.');
+  for(let i=0;i<count;i++){ctx.check();const time=Math.max(0,Math.min(o.start+i/o.fps,video.duration-.001));if(Math.abs(video.currentTime-time)>.001||video.seeking||video.readyState<2){await vgWait(video,'seeked',()=>!video.seeking&&video.readyState>=2&&Math.abs(video.currentTime-time)<.04,ctx,()=>{video.currentTime=Math.max(0,time)},10000)}
+   cx.fillStyle='#000';cx.fillRect(0,0,w,h);cx.drawImage(video,0,0,w,h);
+   const cs=Math.max(1,Math.round(Math.min(length,(i+1)/o.fps)*100)-Math.round(i/o.fps*100));
+   const frame=new Blob(vgGifFrame(w,h,cx.getImageData(0,0,w,h).data,cs,o.quality));parts.push(frame);bytes+=frame.size;
+   if(bytes>VG_LIMIT)throw Object.assign(Error('GIF 결과가 200MB를 넘었습니다. 크기, FPS 또는 변환 길이를 줄이세요.'),{userInput:true});
+   ctx.progress(.06+.92*(i+1)/count,'GIF 프레임 '+(i+1)+' / '+count);await delay();
+  }parts.push(Uint8Array.of(0x3b));return new Blob(parts,{type:'image/gif'});
+ }finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(url)}
+}
+async function vgLoadEngine(ctx){
+ if(vgEngine)return vgEngine;
+ ctx.note('이 영상은 전용 변환 엔진이 필요합니다. 최초 1회 약 30MB의 FFmpeg 엔진을 내려받습니다. 영상은 전송하지 않습니다.');
+ const urls=[];
+ try{
+  for(const [i,name] of ['ffmpeg-core.js','ffmpeg-core.wasm'].entries()){
+   ctx.check();const response=await fetch(VG_CORE+'/'+name,{signal:ctx.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const reader=response.body?.getReader(),chunks=[];let got=0;const total=Number(response.headers.get('content-length'))||0;
+   if(reader){try{while(true){ctx.check();const p=await reader.read();if(p.done)break;chunks.push(p.value);got+=p.value.length;if(got>64*1024*1024)throw Error('엔진 파일 크기 초과');ctx.progress(.03+i*.07+(total?Math.min(1,got/total)*.07:.025),'엔진 다운로드 · '+fmtSize(got))}}finally{try{await reader.cancel()}catch{}reader.releaseLock()}}else chunks.push(new Uint8Array(await response.arrayBuffer()));
+   const blob=new Blob(chunks,{type:i?'application/wasm':'text/javascript'});
+   if(i&&new Uint8Array(await blob.slice(0,4).arrayBuffer()).join(',')!=='0,97,115,109')throw Error('WebAssembly 파일이 올바르지 않습니다.');
+   urls.push(URL.createObjectURL(blob));
+  }return vgEngine={coreURL:urls[0],wasmURL:urls[1]};
+ }catch(e){urls.forEach(u=>URL.revokeObjectURL(u));if(ctx.signal.aborted)throw vgAbort();throw Error('변환 엔진을 불러오지 못했습니다. 인터넷을 연결하고 다시 시도하세요. ('+e.message+')')}
+}
+function vgPlan(o,input='/input.mp4'){
+ const filters='fps='+o.fps+',scale=w=round(iw*'+o.size+'/100):h=round(ih*'+o.size+'/100):flags=lanczos,setsar=1';
+ const dith=o.quality==='best'?'sierra2_4a':o.quality==='high'?'bayer':'none';
+ const source=['-ss',String(o.start),'-t',String(o.length),'-i',input];
+ const opts=['-hide_banner','-nostdin','-y','-protocol_whitelist','file,pipe,crypto,data','-threads','1','-filter_threads','1','-filter_complex_threads','1'];
+ return [
+  [...opts,...source,'-map','0:v:0','-an','-sn','-vf',filters+',palettegen=stats_mode=diff','-frames:v','1','-update','1','/palette.png'],
+  [...opts,...source,'-i','/palette.png','-filter_complex','[0:v:0]'+filters+'[v];[v][1:v]paletteuse=dither='+dith+'[out]','-map','[out]','-an','-sn','-loop',o.loop?'0':'-1','-fs',String(VG_LIMIT+1),'/output.gif']
+ ];
+}
+const vgWorker=`
+'use strict';
+self.onmessage=async e=>{
+ const d=e.data;let ff,last=[],stage=0;
+ const send=(type,message)=>self.postMessage({type,message});
+ try{
+  send('stage','변환 엔진을 준비합니다.');
+  importScripts(d.coreURL);
+  if(typeof self.createFFmpegCore!=='function')throw Error('변환 엔진 초기화 함수 없음');
+  ff=await self.createFFmpegCore({mainScriptUrlOrBlob:d.coreURL+'#'+btoa(JSON.stringify({wasmURL:d.wasmURL,workerURL:''}))});
+  ff.setLogger(x=>{if(x&&x.message){last.push(String(x.message));if(last.length>18)last.shift()}});
+  ff.setProgress(x=>self.postMessage({type:'progress',stage,time:Number(x.time)||0,progress:Number(x.progress)||0}));
+  ff.FS.writeFile(d.input,new Uint8Array(d.buffer));
+  for(stage=0;stage<d.plans.length;stage++){
+   send('stage',stage===0?'GIF 색상표를 분석하는 중입니다.':'GIF 프레임을 인코딩하는 중입니다.');
+   last=[];await ff.exec(...d.plans[stage]);const ret=ff.ret;ff.reset();
+   if(ret!==0)throw Error('영상 코덱 또는 파일을 읽지 못했습니다. (코드 '+ret+')\\n'+last.slice(-5).join('\\n'));
+  }
+  const out=ff.FS.readFile('/output.gif').slice();
+  if(out.length<14||out[0]!==71||out[1]!==73||out[2]!==70||out[out.length-1]!==59)throw Error('올바른 GIF 파일이 생성되지 않았습니다.');
+  if(out.length>d.limit)throw Error('GIF가 200MB 제한을 초과했습니다. 크기 또는 변환 구간을 줄이세요.');
+  self.postMessage({type:'done',bytes:out},[out.buffer]);
+ }catch(err){send('error',err.message||String(err))}
+};
+`;
+async function vgFFmpeg(file,o,ctx){
+ const engine=await vgLoadEngine(ctx);ctx.check();const ext=/\.([a-zA-Z0-9]{1,8})$/.exec(file.name);const input='/input.'+(ext?ext[1].toLowerCase():'media');
+ const buffer=await file.arrayBuffer();ctx.check();ctx.progress(.19,'영상 엔진 실행 준비');
+ return new Promise((resolve,reject)=>{
+  let worker,url,finished=false;const finish=(err,b)=>{if(finished)return;finished=true;ctx.signal.removeEventListener('abort',abort);worker?.terminate();if(url)URL.revokeObjectURL(url);err?reject(err):resolve(b)};
+  const abort=()=>finish(vgAbort());
+  try{url=URL.createObjectURL(new Blob([vgWorker],{type:'text/javascript'}));worker=new Worker(url);ctx.signal.addEventListener('abort',abort,{once:true});
+   worker.onmessage=e=>{const m=e.data;try{if(m.type==='stage'){ctx.note(m.message);ctx.progress(m.message.includes('인코딩')?.6:.21,m.message)}else if(m.type==='progress'){const value=Math.max(0,Math.min(1,m.time>0?m.time/1e6/o.length:m.progress||0));ctx.progress((m.stage?.6:.22)+value*(m.stage?.38:.36),m.stage?'GIF 인코딩 중':'색상 분석 중')}else if(m.type==='error')finish(Error(m.message));else if(m.type==='done')finish(null,new Blob([m.bytes],{type:'image/gif'}))}catch(err){finish(err)}};
+   worker.onerror=e=>finish(Error('변환 엔진을 실행하지 못했습니다. Chrome 또는 Edge에서 다시 시도하세요. '+(e.message||'')));
+   worker.postMessage({...engine,input,buffer,plans:vgPlan(o,input),limit:VG_LIMIT},[buffer]);
+  }catch(err){finish(err)}
+ });
+}
+async function videoGifRun(fs,s,ctx){
+ const f=fs[0];if(!f||f.size<1)throw Error('영상 파일을 선택하세요.');
+ if(f.size>VG_LIMIT)throw Error('브라우저 메모리 보호를 위해 200MB 이하 영상을 선택하세요.');
+ const o=vgOptions(s);let b;
+ ctx.progress(.03,'영상 코덱 확인 중');
+ try{b=await vgNative(f,o,ctx)}catch(e){if(ctx.signal.aborted||e.name==='AbortError'||e.userInput)throw e;ctx.note('브라우저에서 직접 읽기 어려운 형식입니다. 전용 엔진으로 다시 시도합니다.');b=await vgFFmpeg(f,o,ctx)}
+ ctx.check();if(!b||b.size<14)throw Error('GIF 생성에 실패했습니다.');return [result(outName(f,'','gif'),b)];
+}
+window.addEventListener('pagehide',e=>{if(!e.persisted&&vgEngine){Object.values(vgEngine).forEach(u=>URL.revokeObjectURL(u));vgEngine=null}});
+function vgSettingsUI(){
+ const range=$('opt_range');if(!range)return;
+ const start=$('opt_start'),duration=$('opt_duration');
+ const sync=()=>{const custom=range.value==='part';start.closest('.field').hidden=!custom;duration.closest('.field').hidden=!custom};
+ range.addEventListener('change',sync);sync();
+ const usePosition=button('현재 재생 위치 사용',()=>{const v=$('preview').querySelector('video');if(!v||!Number.isFinite(v.duration)){setStatus('원본 영상을 미리보기에서 재생하거나 시작 시간을 직접 입력하세요.');return}range.value='part';start.value=Math.min(Math.floor(v.currentTime*10)/10,Math.max(0,v.duration-.1)).toFixed(1);sync()},'btn small-btn');
+ start.closest('.field').append(usePosition);
+}
+const VIDEO_GIF_TOOL={
+ key:VIDEO_GIF_KEY,label:'MP4 → GIF',title:'MP4를 GIF로 변환',
+ desc:'MP4 동영상을 움직이는 GIF로 변환하고 크기, 재생 속도와 구간을 설정합니다.',
+ accept:VIDEO_GIF_ACCEPT,fileHint:'MP4 동영상 · 최대 200MB',
+ fields:[
+  select('range','변환 구간',[{value:'full',label:'처음부터 끝까지 (최대 60초)'},{value:'part',label:'원하는 구간 직접 설정'}],'full',{wide:true}),
+  number('start','시작 시간 (초)',0,0,86400,.1),number('duration','변환 길이 (초)',5,.1,60,.1),
+  select('size','해상도',[{value:'100',label:'원본 해상도'},{value:'75',label:'75%'},{value:'50',label:'50%'}],'100'),
+  select('fps','초당 프레임',[{value:'30',label:'30 FPS'},{value:'60',label:'60 FPS'}],'30',{help:'GIF 재생 속도는 브라우저에 따라 달라질 수 있습니다.'}),
+  select('quality','화질',[{value:'normal',label:'일반'},{value:'high',label:'고화질'},{value:'best',label:'최고화질'}],'best',{help:'최고화질은 색상 보정 및 디더링을 적용합니다.'}),
+  check('loop','무한 반복 재생',true,{wide:true})
+ ],
+ tip:'원본 해상도 및 60 FPS는 메모리 사용량이 높습니다. 전체 변환은 처음 최대 60초까지 처리합니다. 더 긴 영상은 구간을 지정하세요. 브라우저에서 바로 재생할 수 없는 MP4 코덱은 전용 엔진을 사용하며 이때만 인터넷이 필요합니다. 원본 영상은 업로드하지 않습니다.',
+ run:videoGifRun,runLabel:'GIF 변환하기',onSettings:vgSettingsUI
+};
+
+const TOOLS=[
+{key:'gif-split',label:'GIF → PNG 분리',title:'GIF 프레임 추출',desc:'움직이는 GIF를 원본 크기의 PNG 프레임으로 분리해 ZIP으로 저장합니다.',accept:'.gif,image/gif',fileHint:'GIF 파일 · 1개',fields:[number('step','프레임 추출 간격',1,1,60,1,{wide:true,help:'1은 모든 프레임, 2는 매 두 번째 프레임을 추출합니다.'})],tip:'GIF의 투명도와 프레임 합성·삭제 방식도 처리합니다. 프레임이 매우 많으면 추출 간격을 늘리세요.',run:gifSplit,runLabel:'PNG 프레임 ZIP 만들기'},
+{key:'gif-make',label:'PNG → GIF 만들기',title:'여러 이미지로 GIF 만들기',desc:'선택한 이미지 순서대로 애니메이션 GIF를 생성합니다.',accept:STATIC,multiple:true,fileHint:'PNG · JPG · WebP 등 여러 이미지',fields:[number('width','가로 픽셀 (0 자동)',0,0,2048),number('height','세로 픽셀 (0 자동)',0,0,2048),number('delay','프레임 간격 (ms)',100,20,10000,10),select('mode','이미지 맞춤',[{value:'contain',label:'비율 유지 · 여백'},{value:'cover',label:'비율 유지 · 채우기'},{value:'stretch',label:'늘리기'}],'contain'),check('loop','무한 반복',true,{wide:true})],tip:'화살표로 프레임 순서를 바꿀 수 있습니다. GIF는 256색 제한이 있어 원본과 색상이 다를 수 있습니다.',run:gifMaker,runLabel:'GIF 만들기'},
+VIDEO_GIF_TOOL,
+{key:'image-convert',label:'이미지 포맷 변환',title:'이미지 포맷 변환',desc:'PNG, JPG, WebP로 변환하고 원본 비율을 유지합니다.',accept:IMG,multiple:true,fields:[fmt(),quality()],tip:'JPG는 투명 영역을 흰색으로 채웁니다. 움직이는 GIF는 정지 이미지 프레임으로 변환됩니다.',run:(f,s,c)=>convertImages(f,s,c,'convert'),runLabel:'이미지 변환'},
+{key:'image-compress',label:'이미지 용량 압축',title:'이미지 용량 압축',desc:'JPG 또는 WebP의 품질을 조절하여 이미지 용량을 줄입니다.',accept:IMG,multiple:true,fields:[select('format','출력 형식',formats.slice(1),'webp'),number('quality','품질 (%)',75,1,100)],tip:'원본 해상도는 유지합니다. 원본 인코딩에 따라 결과가 더 클 수도 있습니다.',run:(f,s,c)=>convertImages(f,s,c,'compress'),runLabel:'이미지 압축'},
+{key:'image-resize',label:'크기 일괄 변경',title:'이미지 크기 변경',desc:'여러 이미지의 가로·세로 크기를 한 번에 변경합니다.',accept:IMG,multiple:true,fields:[number('width','목표 가로 (0 자동)',1280,0,16384),number('height','목표 세로 (0 자동)',0,0,16384),select('mode','크기 적용',[{value:'fit',label:'비율 유지'},{value:'cover',label:'비율 유지 · 자르기'},{value:'stretch',label:'정확한 크기 · 늘리기'}],'fit'),fmt(),quality(),check('upscale','원본보다 확대 허용',false)],tip:'두 값이 입력된 비율 유지 모드는 지정 범위 안에 이미지를 맞춥니다.',run:(f,s,c)=>convertImages(f,s,c,'resize'),runLabel:'크기 변경'},
+{key:'icons',label:'ICO 아이콘 변환',title:'Windows ICO 아이콘 제작',desc:'이미지에서 투명 배경을 유지한 Windows용 ICO 파일을 만듭니다.',accept:IMG,fields:[select('size','아이콘 해상도',[{value:'all',label:'16~256px 다중 크기'},...['16','32','48','64','128','256'].map(v=>({value:v,label:v+' × '+v+' px'}))],'all',{wide:true})],tip:'이미지는 잘리지 않도록 정사각형 안에 비율을 유지해 배치됩니다.',run:icoConvert,runLabel:'ICO 만들기'},
+{key:'sprites',label:'스프라이트 분할',title:'스프라이트 시트 분할',desc:'격자 이미지의 각 셀을 PNG로 추출하고 ZIP 파일로 저장합니다.',accept:IMG,fields:[number('cols','가로 칸 수',4,1,100),number('rows','세로 칸 수',4,1,100),number('margin','바깥 여백 (px)',0,0,1000),number('gap','셀 간격 (px)',0,0,1000)],run:sprites,runLabel:'스프라이트 ZIP 만들기'},
+{key:'crop',label:'자르기 · 회전',title:'이미지 자르기 및 회전',desc:'픽셀 좌표로 잘라내고 90° 단위 회전 및 좌우·상하 반전을 적용합니다.',accept:IMG,fields:[number('x','시작 X (px)',0,0,16383),number('y','시작 Y (px)',0,0,16383),number('width','자르기 가로 (0 끝까지)',0,0,16384),number('height','자르기 세로 (0 끝까지)',0,0,16384),select('rotate','회전',['0','90','180','270'],'0'),fmt(),check('flipH','좌우 반전'),check('flipV','상하 반전'),quality()],tip:'원본 해상도는 미리보기 아래 표시됩니다. X, Y는 왼쪽 위에서 시작합니다.',run:cropImage,runLabel:'편집 적용'}
+];init(TOOLS);
+</script></body></html>
