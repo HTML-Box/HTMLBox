@@ -3,8 +3,8 @@
   "programs": [
     {
       "id": "0e2693d7-5c5f-45d6-9b31-647a59f17ad6",
-      "title": "Test",
-      "description": "테스트",
+      "title": "Test테스트",
+      "description": "테스트test",
       "path": "programs/0e2693d7-5c5f-45d6-9b31-647a59f17ad6.html",
       "filename": "asd.html"
     },
