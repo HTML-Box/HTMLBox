@@ -2,6 +2,13 @@
   "version": 1,
   "programs": [
     {
+      "id": "f4b9856c-a14a-4e08-b162-aaaf243d1292",
+      "title": "RandomBox",
+      "description": "룰렛, 주사위,동전 던지기, 팀 추첨 등 다양한 기능을 한 곳에서 쉽고 간편하게 이용할 수 있는 올인원 랜덤 유틸리티 도구입니다.",
+      "path": "programs/f4b9856c-a14a-4e08-b162-aaaf243d1292.html",
+      "filename": "RandomBox.html"
+    },
+    {
       "id": "5887f377-ab4c-4958-8195-f0ec1cc13abe",
       "title": "CodeBox",
       "description": "QR코드·바코드 생성 및 스캔, Base64 변환을 지원하는 통합 도구입니다.",
