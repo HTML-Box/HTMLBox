@@ -2,7 +2,7 @@
 별도의 설치 없이 브라우저에서 간편하게 사용할 수 있는 HTML 유틸리티 모음입니다.
 
 ## 🔗 바로가기
-- [공식 웹사이트](https://html-box.github.io/HTMLBox/)
+- [공식 웹사이트](https://nuvexoria.github.io/HTMLBox/)
 
 ## 📦 유틸리티 목록
 - **RandomBox** — 룰렛, 주사위, 동전 던지기, 개인 추첨, 팀 추첨
