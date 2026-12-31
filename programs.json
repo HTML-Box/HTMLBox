@@ -1,4 +1,12 @@
 {
   "version": 1,
-  "programs": []
+  "programs": [
+    {
+      "id": "367f1e54-5087-4786-873a-896159e0c79d",
+      "title": "PromptBox",
+      "description": "AI 프롬프트를 한 곳에서 간편하게 저장하고 관리하는 도구입니다.",
+      "path": "programs/367f1e54-5087-4786-873a-896159e0c79d.html",
+      "filename": "PromptBox.html"
+    }
+  ]
 }
