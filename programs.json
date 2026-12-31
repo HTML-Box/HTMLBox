@@ -2,6 +2,13 @@
   "version": 1,
   "programs": [
     {
+      "id": "5887f377-ab4c-4958-8195-f0ec1cc13abe",
+      "title": "CodeBox",
+      "description": "QR코드·바코드 생성 및 스캔, Base64 변환을 지원하는 통합 도구입니다.",
+      "path": "programs/5887f377-ab4c-4958-8195-f0ec1cc13abe.html",
+      "filename": "CodeBox.html"
+    },
+    {
       "id": "de2a597c-c39d-4ac0-a248-0892343a2b51",
       "title": "ImageBox",
       "description": "이미지 변환, 압축, 스프라이트 분할 및 GIF 제작을 지원하는 통합 도구입니다.",
