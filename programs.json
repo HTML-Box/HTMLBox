@@ -2,6 +2,13 @@
   "version": 1,
   "programs": [
     {
+      "id": "73fee90f-1053-405f-b6a4-60a813cac6bd",
+      "title": "WebStudioBox",
+      "description": "코딩 없이 자유롭게 웹사이트를 디자인하고 편집하며, 완성된 결과물을 HTML로 내보낼 수 있는 웹사이트 에디터입니다.",
+      "path": "programs/73fee90f-1053-405f-b6a4-60a813cac6bd.html",
+      "filename": "WebStudioBox.html"
+    },
+    {
       "id": "f4b9856c-a14a-4e08-b162-aaaf243d1292",
       "title": "RandomBox",
       "description": "룰렛, 주사위,동전 던지기, 팀 추첨 등 다양한 기능을 한 곳에서 쉽고 간편하게 이용할 수 있는 올인원 랜덤 유틸리티 도구입니다.",
